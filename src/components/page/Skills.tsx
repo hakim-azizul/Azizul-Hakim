@@ -37,7 +37,7 @@ function SkillCard({
   const headingId = `skills-${category.icon}`;
 
   return (
-    <Reveal delay={index * 0.08} className={cn("min-w-0", span)}>
+    <Reveal delay={index * 0.08} className={cn("h-full min-w-0", span)}>
       <SpotlightCard
         aria-labelledby={headingId}
         className="flex h-full min-w-0 flex-col p-6 md:p-8"
@@ -81,7 +81,7 @@ const Skills = () => {
     <section id="skills" className="page-container py-16 md:py-24">
       <div className="mb-12 max-w-2xl">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-          Technical Skills
+          Toolbox
         </p>
         <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
           Technical Skills

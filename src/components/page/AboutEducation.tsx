@@ -1,110 +1,149 @@
-import { GraduationCap, User } from "lucide-react";
+import Image from "next/image";
+import { GraduationCap, Sparkles } from "lucide-react";
+import { JourneyCards } from "@/components/page/journey-cards";
+import { JourneyTimeline } from "@/components/page/journey-timeline";
+import { Reveal } from "@/components/ui/reveal";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { TechBadge } from "@/components/ui/tech-badge";
+import { about } from "@/data/about";
+import { timeline } from "@/data/timeline";
+
+const useTimeline = timeline.length >= 3;
 
 const AboutEducation = () => {
   return (
-    <section id="about" className="page-container py-16">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* EDUCATION CARD */}
-        <div className="relative rounded-2xl bg-card p-8 border border-border shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-300">
-          {/* Decorative blob */}
-          <div className="absolute right-0 bottom-0 w-40 h-40 bg-signature-muted/50 rounded-tl-full pointer-events-none z-0" />
+    <section id="about" className="page-container py-16 md:py-24">
+      <div className="mb-12 max-w-2xl">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+          About &amp; Education
+        </p>
+        <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+          A little about me
+        </h2>
+      </div>
 
-          <div className="relative z-10">
-            {/* Header */}
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2.5 rounded-xl bg-signature-muted text-signature">
-                <GraduationCap className="w-5 h-5" />
-              </div>
-              <h2 className="text-xl font-bold text-foreground">
-                Education
-              </h2>
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
+        {/* LEFT: PHOTO + EDUCATION */}
+        <div className="min-w-0 lg:col-span-5">
+          <Reveal>
+            <div className="relative mx-auto aspect-square w-full max-w-[360px] overflow-hidden rounded-3xl border border-accent/30 bg-surface shadow-xl">
+              <Image
+                src={about.image}
+                alt={about.imageAlt}
+                width={400}
+                height={400}
+                sizes="(max-width: 1024px) 70vw, 360px"
+                loading="lazy"
+                className="size-full object-cover"
+              />
             </div>
+          </Reveal>
 
-            {/* Content */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-4">
-              {/* University icon */}
-              <div className="w-20 h-20 shrink-0 rounded-xl bg-signature-muted/60 flex items-center justify-center p-2 border border-signature-border">
-                <svg
-                  className="w-12 h-12 text-signature"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
-                  />
-                </svg>
+          <Reveal delay={0.08} className="mt-6">
+            <SpotlightCard className="h-full min-w-0 p-6 md:p-8">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                  <GraduationCap className="size-5" aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-semibold tracking-tight">Education</h3>
               </div>
 
-              <div className="space-y-1.5">
-                <h3 className="font-bold text-foreground text-base md:text-lg">
-                  Al-Azhar University, Egypt
-                </h3>
-                <p className="text-sm font-medium text-signature">
-                  Faculty of Sharia and Law
-                </p>
-                <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-                  Currently pursuing undergraduate studies in the Arabic
-                  section.
-                </p>
+              <div className="mt-6 flex min-w-0 items-start gap-4">
+                <div className="flex size-16 shrink-0 items-center justify-center rounded-xl border border-border bg-elevated p-2">
+                  <svg
+                    className="size-10 text-accent"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                    />
+                  </svg>
+                </div>
+                <div className="min-w-0">
+                  <h4 className="text-base font-semibold text-foreground">
+                    {about.education.university}
+                  </h4>
+                  <p className="mt-1 text-sm font-medium text-accent">
+                    {about.education.faculty}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    {about.education.detail}
+                  </p>
+                </div>
               </div>
-            </div>
-          </div>
 
-          {/* Badge */}
-          <div className="relative z-10 pt-4">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-signature-muted text-signature border border-signature-border">
-              Undergraduate
-            </span>
-          </div>
+              <span className="mt-6 inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent">
+                {about.education.badge}
+              </span>
+            </SpotlightCard>
+          </Reveal>
         </div>
 
-        {/* ABOUT ME CARD */}
-        <div className="relative rounded-2xl bg-card p-8 border border-border shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-300">
-          <div>
-            {/* Header */}
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2.5 rounded-xl bg-signature-muted text-signature">
-                <User className="w-5 h-5" />
+        {/* RIGHT: BIO + FOCUS + LANGUAGES + NOTE */}
+        <div className="min-w-0 lg:col-span-7">
+          <Reveal>
+            <div className="space-y-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+              {about.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="mt-8">
+            <div>
+              <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+                <Sparkles className="size-4 text-accent" aria-hidden="true" />
+                What I&apos;m focused on
+              </h3>
+              <ul className="mt-4 grid gap-3">
+                {about.focus.map((point) => (
+                  <li key={point} className="flex min-w-0 items-start gap-3">
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    <span className="min-w-0 text-sm leading-relaxed text-muted-foreground">
+                      {point}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.16} className="mt-8">
+            <div>
+              <h3 className="text-lg font-semibold tracking-tight">Languages</h3>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {about.languages.map((language) => (
+                  <TechBadge key={language} accent>
+                    {language}
+                  </TechBadge>
+                ))}
               </div>
-              <h2 className="text-xl font-bold text-foreground">
-                About Me
-              </h2>
             </div>
+          </Reveal>
 
-            {/* Bio */}
-            <div className="space-y-4 text-muted-foreground text-sm md:text-base leading-relaxed">
-              <p>
-                I&apos;m a Junior Full-Stack Web Developer with a strong
-                interest in building practical and meaningful web
-                applications. My journey started with HTML, CSS and
-                JavaScript, and now I&apos;m working with React, Next.js,
-                TypeScript, and MongoDB to grow into a well-rounded developer.
-              </p>
-              <p>
-                Through personal projects and course assignments, I&apos;ve
-                been developing my problem-solving skills and gaining hands-on
-                experience with modern web technologies. I&apos;m eager to
-                contribute to real-world projects, collaborate with other
-                developers, and continue learning and growing in the field of
-                web development.
-              </p>
-            </div>
-          </div>
-
-          {/* Accent text */}
-          <div className="absolute right-1 top-1 text-signature text-xs md:text-sm rotate-[4deg] pointer-events-none select-none hidden sm:block font-mono">
-            <p className="font-bold leading-tight">Better</p>
-            <p className="font-bold leading-tight">Code</p>
-            <p className="font-bold leading-tight">Bigger</p>
-            <p className="font-bold leading-tight">Dreams</p>
-            <div className="w-10 h-1 bg-signature rounded-full mt-1" />
-          </div>
+          <Reveal delay={0.24} className="mt-8">
+            <blockquote className="border-l-2 border-accent bg-surface p-5 font-mono text-sm font-semibold tracking-tight text-foreground">
+              {about.note}
+            </blockquote>
+          </Reveal>
         </div>
+      </div>
+
+      <div className="mt-20">
+        <h3 className="mb-8 text-xl font-semibold tracking-tight md:text-2xl">
+          Journey
+        </h3>
+        {useTimeline ? (
+          <JourneyTimeline entries={timeline} />
+        ) : (
+          <JourneyCards entries={timeline} />
+        )}
       </div>
     </section>
   );
