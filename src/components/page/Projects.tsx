@@ -1,109 +1,41 @@
-import { ArrowRight, ExternalLink } from "lucide-react";
-import { GithubIcon } from "@/components/ui/social-icons";
-import { projects } from "@/data/projects";
+import { ArrowRight } from "lucide-react";
+import { ProjectFilters } from "@/components/page/project-filters";
+import { ProjectShowcase } from "@/components/page/project-showcase";
+import { gridProjects, showcaseProject } from "@/data/projects";
 import { socials } from "@/data/socials";
 
 const Projects = () => {
   return (
-    <section id="projects" className="page-container py-16">
-      {/* SECTION HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
-        <div>
-          <div className="flex items-center gap-2 text-signature font-medium tracking-wide text-sm md:text-base mb-1">
-            <span className="w-6 h-0.5 bg-signature rounded-full" />
+    <section id="projects" className="page-container py-16 md:py-24">
+      <div className="mb-12 grid min-w-0 gap-4 md:grid-cols-2 md:items-end">
+        <div className="min-w-0">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
             Creative Projects
-          </div>
-          <p className="text-muted-foreground text-sm md:text-base">
-            Some of the projects I&apos;ve built to practice and improve my
-            skills.
+          </p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+            Things I&apos;ve built
+          </h2>
+          <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted-foreground md:text-base">
+            Some of the projects I&apos;ve built to practice and improve my skills.
           </p>
         </div>
-
         <a
           href={socials.repositories}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-foreground hover:text-signature transition-colors self-start sm:self-auto"
+          className="focus-ring inline-flex min-w-0 items-center gap-1.5 rounded-md text-sm font-semibold text-foreground transition-colors duration-fast hover:text-accent md:justify-self-end"
         >
-          View All Projects <ArrowRight className="w-4 h-4" />
+          View All Projects <ArrowRight className="size-4 text-accent" />
         </a>
       </div>
 
-      {/* PROJECTS LIST */}
-      <div className="space-y-6">
-        {projects.map((project, index) => (
-          <article
-            key={index}
-            className="group rounded-2xl bg-card p-6 md:p-8 border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/40 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
-          >
-            {/* IMAGE / PLACEHOLDER */}
-            <div className="w-full lg:w-[28%] h-40 sm:h-44 rounded-xl bg-muted border border-border flex items-center justify-center text-muted-foreground text-xs font-medium shrink-0 overflow-hidden">
-              <div className="flex flex-col items-center gap-2 text-center px-4">
-                <div className="w-10 h-10 rounded-lg bg-signature/10 flex items-center justify-center">
-                  <span className="text-signature font-mono text-sm font-bold">
-                    {project.title.charAt(0)}
-                  </span>
-                </div>
-                <span className="text-muted-foreground/60 text-[11px]">
-                  Project Screenshot
-                </span>
-              </div>
-            </div>
+      {showcaseProject ? <ProjectShowcase project={showcaseProject} /> : null}
 
-            {/* TITLE & DESCRIPTION */}
-            <div className="w-full lg:w-[42%] space-y-2">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-lg md:text-xl font-bold text-foreground">
-                  {project.title}
-                </h3>
-                {project.badge && (
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-signature-muted text-signature border border-signature-border">
-                    {project.badge}
-                  </span>
-                )}
-              </div>
-              <p className="text-muted-foreground text-xs md:text-sm leading-relaxed">
-                {project.description}
-              </p>
-            </div>
-
-            {/* SEPARATOR */}
-            <div className="hidden lg:block w-px h-24 bg-border" />
-
-            {/* TAGS & BUTTONS */}
-            <div className="w-full lg:w-[26%] flex flex-col justify-between space-y-4">
-              <div className="flex flex-wrap gap-1.5 justify-start lg:justify-end">
-                {project.tags.map((tag, tagIdx) => (
-                  <span
-                    key={tagIdx}
-                    className="px-3 py-1 rounded-full text-xs font-medium bg-secondary text-foreground/80 border border-border"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-4 justify-start lg:justify-end pt-1">
-                <a
-                  href={project.githubLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground/80 hover:text-signature transition-colors"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  GitHub
-                </a>
-                <a
-                  href={project.liveLink}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground/80 hover:text-signature transition-colors"
-                >
-                  <ExternalLink className="w-4 h-4 text-signature" />
-                  Live Demo
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
+      <div className="mt-20">
+        <h3 className="mb-6 text-xl font-semibold tracking-tight md:text-2xl">
+          More projects
+        </h3>
+        <ProjectFilters projects={gridProjects} />
       </div>
     </section>
   );

@@ -244,6 +244,47 @@
   }
 }
 
+/* Pointer tilt for project cards. Transform only, driven by CSS variables. */
+@utility tilt-card {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 220ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card {
+    transform: none !important;
+  }
+}
+
+/* Rotating gradient border for the featured project. Transform-only motion. */
+@utility showcase-gradient {
+  position: relative;
+  overflow: hidden;
+}
+.showcase-gradient::before {
+  content: "";
+  position: absolute;
+  inset: -75%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--color-accent) 70deg,
+    var(--color-accent-glow) 140deg,
+    transparent 210deg,
+    transparent 360deg
+  );
+  animation: showcase-border-spin 9s linear infinite;
+}
+@keyframes showcase-border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-gradient::before {
+    animation: none;
+  }
+}
+
 /* Pure-CSS infinite marquee; the two halves are identical for a seamless loop. */
 @utility marquee-viewport {
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
