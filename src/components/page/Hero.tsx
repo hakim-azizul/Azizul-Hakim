@@ -7,7 +7,7 @@ import HeroImage from "../../../public/hero_profile.png";
 const Hero = () => {
   return (
     <section
-      id="hero"
+      id="home"
       className="relative max-w-6xl mx-auto px-6 py-16 md:py-24 overflow-hidden"
     >
       <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8">
