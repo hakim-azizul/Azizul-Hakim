@@ -18,7 +18,12 @@ export function ProjectCard({ project }: { project: Project }) {
       onPointerLeave={tilt.onPointerLeave}
       className="spotlight-card tilt-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-shadow duration-300 hover:shadow-lg"
     >
-      <div className="relative aspect-[2/1] w-full min-w-0 overflow-hidden bg-elevated">
+      <div
+        className="relative w-full min-w-0 overflow-hidden bg-elevated"
+        style={{
+          aspectRatio: `${project.imageWidth ?? 1200} / ${project.imageHeight ?? 600}`,
+        }}
+      >
         <ProjectImage
           project={project}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

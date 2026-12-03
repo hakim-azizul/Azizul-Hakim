@@ -47,7 +47,7 @@ export function ProjectImage({
       width={project.imageWidth ?? 1200}
       height={project.imageHeight ?? 600}
       sizes={sizes}
-      className={cn("size-full object-cover", className)}
+      className={cn("size-full object-cover object-top", className)}
     />
   );
 }
