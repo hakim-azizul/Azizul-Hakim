@@ -65,5 +65,4 @@ export const currentlyLearning: Skill[] = [
   { name: "Express.js", icon: "express" },
 ];
 
-/** Keys that have no verified brand icon fall back to a lucide UI icon. */
-export const fallbackIconKeys: SkillIconKey[] = ["css3", "betterauth"];
+export const learningStatus = "In progress";
