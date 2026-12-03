@@ -1,7 +1,7 @@
 /** About / Education content, separated from presentation. */
 
 export const about = {
-  image: "/hero_profile.png",
+  image: "/about_profile.png",
   imageAlt: "Portrait of Azizul Hakim",
   paragraphs: [
     "I'm a Junior Full-Stack Web Developer with a strong interest in building practical and meaningful web applications. My journey started with HTML, CSS and JavaScript, and now I'm working with React, Next.js, TypeScript, and MongoDB to grow into a well-rounded developer.",

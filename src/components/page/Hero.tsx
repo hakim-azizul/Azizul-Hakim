@@ -103,7 +103,7 @@ const Hero = () => {
             aria-hidden="true"
           />
 
-          <div className="relative mx-auto aspect-square w-full max-w-[420px]">
+          <div className="relative mx-auto aspect-square w-full max-w-105">
             <div
               className="animate-spin-slow absolute -inset-3 -z-10 rounded-[2.5rem] border-2 border-dashed border-accent/30"
               aria-hidden="true"
@@ -122,7 +122,7 @@ const Hero = () => {
 
             <HeroTechChips chips={hero.techChips} />
 
-            <div className="absolute -left-16 top-10 hidden w-fit rotate-[-6deg] rounded-xl border border-border bg-surface/90 px-3 py-2 font-mono text-[10px] leading-snug text-muted-foreground shadow-lg backdrop-blur md:block">
+            <div className="absolute -left-16 top-10 hidden w-fit -rotate-6 rounded-xl border border-border bg-surface/90 px-3 py-2 font-mono text-[10px] leading-snug text-muted-foreground shadow-lg backdrop-blur md:block">
               {hero.floating.top.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -138,13 +138,13 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="mx-auto mt-6 hidden w-full max-w-[420px] overflow-hidden rounded-xl border border-border bg-surface/95 p-3 font-mono text-[10px] shadow-xl backdrop-blur md:block">
+          <div className="mx-auto mt-6 hidden w-full max-w-105 overflow-hidden rounded-xl border border-border bg-surface/95 p-3 font-mono text-[10px] shadow-xl backdrop-blur md:block">
             <div className="mb-2 flex items-center gap-1.5" aria-hidden="true">
               <span className="size-2 rounded-full bg-destructive/70" />
               <span className="size-2 rounded-full bg-muted-foreground/50" />
               <span className="size-2 rounded-full bg-accent/70" />
             </div>
-            <pre className="overflow-hidden whitespace-pre-wrap break-words leading-relaxed text-muted-foreground">
+            <pre className="overflow-hidden whitespace-pre-wrap wrap-break-word leading-relaxed text-muted-foreground">
               <span className="text-accent">const</span> {hero.codeCard.variable} = {"{"}
               {"\n"}
               {"  "}role: <span className="text-foreground">&quot;{hero.codeCard.role}&quot;</span>,
