@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Code2, Database, Mail, ExternalLink } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/social-icons";
+import { emailHref, socials } from "@/data/socials";
 import HeroImage from "../../../public/hero_profile.png";
 
 const Hero = () => {
@@ -46,7 +47,7 @@ const Hero = () => {
               <Image
                 src={HeroImage}
                 alt="Portrait of Azizul Hakim"
-                priority
+                preload
                 className="object-cover object-center w-full h-full scale-105 hover:scale-110 transition-transform duration-500"
               />
             </div>
@@ -106,29 +107,29 @@ const Hero = () => {
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
-              href="https://github.com/hakim-azizul"
+              href={socials.github.href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background hover:opacity-90 text-xs sm:text-sm font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-signature focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <FaGithub className="w-4 h-4" />
+              <GithubIcon className="w-4 h-4" />
               GitHub
               <ExternalLink className="w-3 h-3 opacity-70" />
             </a>
 
             <a
-              href="https://linkedin.com/in/azizul-hakim-4a2a30240/"
+              href={socials.linkedin.href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-secondary text-foreground hover:bg-muted text-xs sm:text-sm font-semibold border border-border transition-all shadow-xs focus-visible:ring-2 focus-visible:ring-signature focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <FaLinkedin className="w-4 h-4" />
+              <LinkedinIcon className="w-4 h-4" />
               LinkedIn
               <ExternalLink className="w-3 h-3 opacity-70" />
             </a>
 
             <a
-              href="mailto:hakimsanny898@gmail.com"
+              href={emailHref}
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-secondary text-foreground hover:bg-muted text-xs sm:text-sm font-semibold border border-border transition-all shadow-xs focus-visible:ring-2 focus-visible:ring-signature focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <Mail className="w-4 h-4" />

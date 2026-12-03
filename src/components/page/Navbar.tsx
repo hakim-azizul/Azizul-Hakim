@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Download, Menu, X } from "lucide-react";
 import { useState, useCallback } from "react";
 import ThemeToggle from "./ThemeToggle";
+import { socials } from "@/data/socials";
 
 const navLinks = [
   { href: "#hero", label: "Home" },
@@ -48,7 +49,7 @@ const Navbar = () => {
 
           {/* Resume Download Button */}
           <a
-            href="/Azizul-Hakim-Resume.pdf"
+            href={socials.resume}
             download="Azizul-Hakim-Resume.pdf"
             className="hidden sm:inline-flex items-center justify-center rounded-full bg-signature text-signature-foreground hover:opacity-90 px-5 h-9 text-sm font-medium transition-all focus-visible:ring-2 focus-visible:ring-signature focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
@@ -86,7 +87,7 @@ const Navbar = () => {
             </a>
           ))}
           <a
-            href="/Azizul-Hakim-Resume.pdf"
+            href={socials.resume}
             download="Azizul-Hakim-Resume.pdf"
             onClick={closeMobile}
             className="inline-flex items-center gap-2 mt-2 py-2.5 text-sm font-medium text-signature hover:text-signature/80 transition-colors"

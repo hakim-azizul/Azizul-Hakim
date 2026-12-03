@@ -1,5 +1,6 @@
 import { Send, ArrowRight } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/social-icons";
+import { emailHref, socials } from "@/data/socials";
 
 const Contact = () => {
   return (
@@ -33,25 +34,25 @@ const Contact = () => {
           {/* SOCIAL LINKS */}
           <div className="flex flex-col gap-3 w-full lg:w-auto">
             <a
-              href="https://github.com/hakim-azizul"
+              href={socials.github.href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="flex items-center gap-3 text-white/70 hover:text-white transition-colors text-xs md:text-sm font-medium group"
             >
               <div className="p-2 rounded-lg bg-white/5 border border-white/10 group-hover:border-signature/40 transition-colors">
-                <FaGithub className="w-4 h-4 text-white" />
+                <GithubIcon className="w-4 h-4 text-white" />
               </div>
               github.com/hakim-azizul
             </a>
 
             <a
-              href="https://linkedin.com/in/azizul-hakim-4a2a30240/"
+              href={socials.linkedin.href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="flex items-center gap-3 text-white/70 hover:text-white transition-colors text-xs md:text-sm font-medium group"
             >
               <div className="p-2 rounded-lg bg-white/5 border border-white/10 group-hover:border-signature/40 transition-colors">
-                <FaLinkedin className="w-4 h-4 text-white" />
+                <LinkedinIcon className="w-4 h-4 text-white" />
               </div>
               linkedin.com/in/azizul-hakim-4a2a30240/
             </a>
@@ -60,7 +61,7 @@ const Contact = () => {
           {/* CTA BUTTON */}
           <div className="w-full lg:w-auto">
             <a
-              href="mailto:hakimsanny898@gmail.com"
+              href={emailHref}
               className="group flex items-center justify-between gap-4 px-6 py-4 rounded-xl bg-white/5 border border-white/10 hover:border-signature/40 transition-all duration-300 w-full sm:w-auto"
             >
               <span className="text-xs md:text-sm font-medium text-white/80 group-hover:text-white transition-colors">
