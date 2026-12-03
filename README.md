@@ -64,7 +64,7 @@ Change text and links in `src/data/*` — not in components:
 1. Add an object to `projects` in `src/data/projects.ts` with a unique `slug`, a `problem` line, tags, `liveLink`, `githubLink`, and `image`/`imageWidth`/`imageHeight`.
 2. Put the screenshot in `public/projects/your-project.png` (local files only — no remote image domains).
 3. If no screenshot exists, omit `image`; the UI renders a gradient placeholder with the project initials.
-4. Set `isShowcase: true` to make a project the large featured card.
+4. Set `isShowcase: true` to make a project the large featured card. **Only one project may have this field** — currently MentorLagbe. Everything else stays in the filtered grid; use `size: "wide"` for a wide grid card (currently BookNook).
 
 ## Theme and accessibility
 
@@ -75,11 +75,8 @@ Dark is the default; the toggle persists the choice with next-themes. All motion
 1. Push the repo to GitHub.
 2. Import it in Vercel; the framework preset is detected automatically.
 3. No build command, output directory or environment variables need overriding.
-4. Deploy. Replace `siteUrl` in `src/data/socials.ts` with the live URL before the final deploy so metadata, sitemap and JSON-LD are correct.
+4. Deploy. `siteUrl` in `src/data/socials.ts` is the single source for metadata, sitemap and JSON-LD.
 
 ## Known TODOs
 
-- Replace `siteUrl` in `src/data/socials.ts`.
-- Add the bootcamp provider and dates in `src/data/timeline.ts`.
 - Optionally add a dedicated public email in `src/data/socials.ts`.
-- Add a real `src/app/icon.*` if you want a branded favicon; currently only `favicon.ico` exists.
