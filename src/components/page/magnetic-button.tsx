@@ -10,10 +10,16 @@ export function MagneticButton({
   href,
   children,
   className,
+  mode = "scroll",
+  target,
+  rel,
 }: {
   href: string;
   children: ReactNode;
   className?: string;
+  mode?: "scroll" | "link";
+  target?: string;
+  rel?: string;
 }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -37,6 +43,7 @@ export function MagneticButton({
   };
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (mode === "link") return;
     event.preventDefault();
     scroll?.scrollTo(href);
     window.history.replaceState(null, "", href);
@@ -45,6 +52,8 @@ export function MagneticButton({
   return (
     <motion.a
       href={href}
+      target={target}
+      rel={rel}
       onClick={handleClick}
       onPointerMove={handlePointerMove}
       onPointerLeave={reset}

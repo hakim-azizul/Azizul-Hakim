@@ -25,6 +25,13 @@ export const socials = {
   } satisfies SocialProfile,
   resume: "/Azizul-Hakim-Resume.pdf",
   repositories: "https://github.com/hakim-azizul?tab=repositories",
+  contact: {
+    eyebrow: "Keep In Touch",
+    headline: "Let's build something great together",
+    message:
+      "I'm currently open to new opportunities in back-end development. Feel free to reach out if you'd like to collaborate or just say hello!",
+    subject: "Hello Azizul",
+  },
 } as const;
 
 export const emailHref = `mailto:${socials.email}`;

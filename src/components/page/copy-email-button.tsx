@@ -2,11 +2,11 @@
 
 import { Check, Copy } from "lucide-react";
 import { toast } from "sonner";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { socials } from "@/data/socials";
 
-/** Copies the shared email address and confirms with a sonner toast. */
-export function CopyEmailButton() {
+/** Shared copy behaviour: toast + a two-second "copied" state. */
+export function useCopyEmail() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export function CopyEmailButton() {
     return () => window.clearTimeout(timer);
   }, [copied]);
 
-  const handleClick = async () => {
+  const copyEmail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(socials.email);
       setCopied(true);
@@ -23,12 +23,19 @@ export function CopyEmailButton() {
     } catch {
       toast.error("Unable to copy email");
     }
-  };
+  }, []);
+
+  return { copied, copyEmail };
+}
+
+/** Compact icon button used in the hero. */
+export function CopyEmailButton() {
+  const { copied, copyEmail } = useCopyEmail();
 
   return (
     <button
       type="button"
-      onClick={handleClick}
+      onClick={copyEmail}
       aria-label={copied ? "Email copied" : "Copy email address"}
       className="focus-ring flex size-10 items-center justify-center rounded-full border border-border bg-secondary/60 text-foreground transition-colors duration-fast hover:bg-muted"
     >
