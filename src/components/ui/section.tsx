@@ -19,7 +19,7 @@ export function Section({
 }: SectionProps) {
   return (
     <section
-      className={cn("mx-auto w-full max-w-[1200px] px-6 py-24 md:py-32", className)}
+      className={cn("page-container py-24 md:py-32", className)}
       {...props}
     >
       <div className="mb-12 max-w-2xl">

@@ -2,7 +2,7 @@ import { GraduationCap, User } from "lucide-react";
 
 const AboutEducation = () => {
   return (
-    <section id="about" className="max-w-6xl mx-auto px-6 py-16">
+    <section id="about" className="page-container py-16">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* EDUCATION CARD */}
         <div className="relative rounded-2xl bg-card p-8 border border-border shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-300">

@@ -3,7 +3,7 @@ import { Heart, Code2 } from "lucide-react";
 const Footer = () => {
   return (
     <footer className="w-full border-t border-border bg-background py-6 mt-auto">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs md:text-sm text-muted-foreground">
+      <div className="page-container flex flex-col sm:flex-row items-center justify-between gap-3 text-xs md:text-sm text-muted-foreground">
         {/* LEFT COPYRIGHT */}
         <p>
           © {new Date().getFullYear()} Azizul Hakim. Built with Next.js &

@@ -193,6 +193,23 @@
 }
 
 /* ============================================================
+   PAGE CONTAINER — one rule shared by nav and every section
+   ============================================================ */
+@utility page-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (min-width: 48rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* ============================================================
    BACKGROUND EFFECTS
    ============================================================ */
 @utility bg-grid {
@@ -208,6 +225,51 @@
 
 @utility bg-hero-glow {
   background: radial-gradient(60% 55% at 50% 0%, var(--spotlight), transparent 70%);
+}
+
+@utility hero-glow-orb {
+  background: radial-gradient(circle, var(--color-accent-glow) 0%, transparent 65%);
+  animation: hero-glow 14s ease-in-out infinite;
+}
+
+@keyframes hero-glow {
+  0%,
+  100% {
+    transform: translate3d(-2%, 1%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.12);
+    opacity: 0.8;
+  }
+}
+
+/* Pure-CSS infinite marquee; the two halves are identical for a seamless loop. */
+@utility marquee-viewport {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@utility marquee-track {
+  animation: marquee-scroll 32s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hero-glow-orb {
+    animation: none !important;
+  }
 }
 
 /* ============================================================

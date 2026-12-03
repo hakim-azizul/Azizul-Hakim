@@ -5,7 +5,7 @@ import { socials } from "@/data/socials";
 
 const Projects = () => {
   return (
-    <section id="projects" className="max-w-6xl mx-auto px-6 py-16">
+    <section id="projects" className="page-container py-16">
       {/* SECTION HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
         <div>

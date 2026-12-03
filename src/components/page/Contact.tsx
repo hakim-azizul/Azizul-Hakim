@@ -4,7 +4,7 @@ import { emailHref, socials } from "@/data/socials";
 
 const Contact = () => {
   return (
-    <section id="contact" className="max-w-6xl mx-auto px-6 py-16">
+    <section id="contact" className="page-container py-16">
       <div className="relative rounded-2xl bg-[oklch(0.20_0.04_160)] dark:bg-[oklch(0.16_0.04_160)] text-white p-8 md:p-10 border border-signature/20 shadow-xl overflow-hidden">
         {/* Subtle background decoration */}
         <div className="absolute -right-12 -top-12 w-48 h-48 bg-signature/10 rounded-full blur-3xl pointer-events-none" />

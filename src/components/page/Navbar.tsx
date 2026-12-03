@@ -62,6 +62,20 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  // A short final section can sit below the reading line at page bottom.
+  useEffect(() => {
+    const onScroll = () => {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4
+      ) {
+        setActiveHref(navLinks[navLinks.length - 1].href);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   // Lock page scroll while the mobile sheet is open.
   useEffect(() => {
     if (!mobileOpen) return;
@@ -89,7 +103,7 @@ export default function Navbar() {
   const goTo = useCallback(
     (href: string) => {
       scroll?.scrollTo(href);
-      window.history.pushState(null, "", href);
+      window.history.replaceState(null, "", href);
       if (mobileOpen) closeMobile();
     },
     [scroll, mobileOpen, closeMobile],
@@ -160,8 +174,9 @@ export default function Navbar() {
         Skip to content
       </a>
 
-      <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-        <motion.nav
+      <header className="pointer-events-none fixed inset-x-0 top-4 z-50">
+        <div className="page-container flex justify-center">
+          <motion.nav
           aria-label="Primary"
           animate={{ scale: scrolled ? 0.96 : 1, opacity: scrolled ? 0.96 : 1 }}
           transition={{ duration: 0.3, ease: EASE }}
@@ -253,7 +268,8 @@ export default function Navbar() {
               </motion.div>
             ) : null}
           </AnimatePresence>
-        </motion.nav>
+          </motion.nav>
+        </div>
       </header>
     </>
   );
