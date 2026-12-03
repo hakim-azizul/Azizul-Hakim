@@ -1,6 +1,6 @@
 /**
  * Project content. UI components render from this file only.
- * Screenshots are local copies in /public/projects/ (originals kept in /public/project/).
+ * Screenshots are local copies in /public/projects/.
  * `problem` / `solution` / `features` are condensed from each project's existing
  * description — no new claims were added.
  */

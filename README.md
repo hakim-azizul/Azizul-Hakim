@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Azizul Hakim — Developer Portfolio
 
-## Getting Started
+A static, frontend-only personal portfolio for Azizul Hakim, a Junior Full-Stack Web Developer. It showcases real projects, technical skills, education, a short about section and contact links. There is **no backend, no form, no API route and no environment variable** — the whole site prerenders as static files and deploys directly to Vercel.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, Turbopack, React Compiler)
+- React 19, TypeScript (strict)
+- Tailwind CSS v4 with design tokens in `src/app/globals.css`
+- shadcn/ui primitives with `@base-ui/react`
+- next-themes, motion, lenis, sonner
+- Geist Sans / Geist Mono via `geist`
+- lucide-react (UI icons) and `@icons-pack/react-simple-icons` (brand icons)
+
+## Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev        # development server
+npm run lint       # ESLint
+npm run typecheck  # tsc --noEmit
+npm run build      # production build
+npm run start      # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Folder structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+src/
+  app/                 # layout, page, globals.css, metadata files
+    layout.tsx         # metadata, JSON-LD, providers, theme
+    page.tsx           # section composition
+    globals.css        # design tokens + utilities
+    opengraph-image.tsx / twitter-image.tsx
+    sitemap.ts / robots.ts
+  components/
+    page/              # one file per section + small client parts
+    providers/         # Lenis smooth-scroll provider
+    ui/                # shadcn primitives + shared primitives
+    ThemeProvider.tsx
+  data/                # ALL editable content lives here
+    about.ts, hero.ts, nav.ts, projects.ts,
+    skills.ts, socials.ts, timeline.ts
+  lib/hooks/           # reduced motion and tilt helpers
+public/
+  hero_profile.png
+  projects/            # project screenshots
+  Azizul-Hakim-Resume.pdf
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+Change text and links in `src/data/*` — not in components:
 
-To learn more about Next.js, take a look at the following resources:
+- `socials.ts` — name, email, GitHub, LinkedIn, resume path, `siteUrl`, contact copy
+- `hero.ts` — name, roles, pitch, availability, floating labels, code-card facts
+- `projects.ts` — project titles, descriptions, tags, links, screenshot paths
+- `skills.ts` — categories, skills, icon keys
+- `timeline.ts` — journey entries (fill the `TODO(azizul)` comments)
+- `about.ts` — bio paragraphs, education, focus points, languages
+- `nav.ts` — primary navigation links (hashes must match section ids)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Adding a project
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Add an object to `projects` in `src/data/projects.ts` with a unique `slug`, a `problem` line, tags, `liveLink`, `githubLink`, and `image`/`imageWidth`/`imageHeight`.
+2. Put the screenshot in `public/projects/your-project.png` (local files only — no remote image domains).
+3. If no screenshot exists, omit `image`; the UI renders a gradient placeholder with the project initials.
+4. Set `isShowcase: true` to make a project the large featured card.
+
+## Theme and accessibility
+
+Dark is the default; the toggle persists the choice with next-themes. All motion respects `prefers-reduced-motion`. Every section uses the shared `page-container` utility and tokenized colours.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push the repo to GitHub.
+2. Import it in Vercel; the framework preset is detected automatically.
+3. No build command, output directory or environment variables need overriding.
+4. Deploy. Replace `siteUrl` in `src/data/socials.ts` with the live URL before the final deploy so metadata, sitemap and JSON-LD are correct.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Known TODOs
+
+- Replace `siteUrl` in `src/data/socials.ts`.
+- Add the bootcamp provider and dates in `src/data/timeline.ts`.
+- Optionally add a dedicated public email in `src/data/socials.ts`.
+- Add a real `src/app/icon.*` if you want a branded favicon; currently only `favicon.ico` exists.

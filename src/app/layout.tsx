@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
@@ -7,24 +7,77 @@ import SmoothScrollProvider from "@/components/providers/smooth-scroll-provider"
 import { Toaster } from "@/components/ui/toaster";
 import Footer from "@/components/page/Footer";
 import Navbar from "@/components/page/Navbar";
+import { hero } from "@/data/hero";
+import { socials } from "@/data/socials";
+
+const siteUrl = socials.siteUrl;
+const description = hero.pitch;
 
 export const metadata: Metadata = {
-  title: "Azizul Hakim — Full-Stack Web Developer",
-  description:
-    "Personal portfolio of Azizul Hakim, a Junior Full-Stack Web Developer focused on React, Next.js, TypeScript, and MongoDB.",
-  applicationName: "Azizul Hakim — Portfolio",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Azizul Hakim | Junior Full-Stack Web Developer",
+    template: "%s | Azizul Hakim",
+  },
+  description,
+  keywords: [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "MongoDB",
+    "Express.js",
+    "Tailwind CSS",
+    "JavaScript",
+    "HTML5",
+    "CSS3",
+  ],
+  authors: [{ name: socials.name, url: siteUrl }],
+  creator: socials.name,
+  alternates: { canonical: siteUrl },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "Azizul Hakim — Full-Stack Web Developer",
-    description:
-      "Personal portfolio of Azizul Hakim, a Junior Full-Stack Web Developer focused on React, Next.js, TypeScript, and MongoDB.",
     type: "website",
+    url: siteUrl,
+    siteName: socials.name,
+    title: "Azizul Hakim | Junior Full-Stack Web Developer",
+    description,
+    locale: "en_US",
   },
   twitter: {
-    card: "summary",
-    title: "Azizul Hakim — Full-Stack Web Developer",
-    description: "Junior Full-Stack Web Developer building modern, responsive web applications.",
+    card: "summary_large_image",
+    title: "Azizul Hakim | Junior Full-Stack Web Developer",
+    description,
   },
 };
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0A0A0B",
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: socials.name,
+  jobTitle: socials.role,
+  url: siteUrl,
+  sameAs: [socials.github.href, socials.linkedin.href],
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "MongoDB",
+    "Express.js",
+    "Tailwind CSS",
+  ],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Al-Azhar University, Egypt",
+  },
+};
+
+const jsonLd = JSON.stringify(personSchema).replace(/</g, "\\u003c");
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -34,6 +87,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full bg-background text-foreground">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd }}
+        />
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
           <div className="absolute inset-0 bg-grid opacity-60" />
           <div className="absolute inset-0 bg-noise opacity-[0.025]" />
