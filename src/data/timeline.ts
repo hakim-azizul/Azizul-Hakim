@@ -26,11 +26,16 @@ export const timeline: TimelineEntry[] = [
     kind: "education",
   },
   {
-    id: "full-stack-bootcamp",
-    title: "Full-Stack Web Development Bootcamp",
-    // TODO(azizul): add the bootcamp provider.
-    // TODO(azizul): add the bootcamp dates.
-    description: "Full-stack web development bootcamp.",
+    id: "ai-bootcamp",
+    title: "AI-Based Full-Stack Web Development Bootcamp",
+    period: "Jun 2026 – Jan 2027",
     kind: "learning",
+  },
+  {
+    id: "built-mentorlagbe",
+    title: "Built MentorLagbe",
+    kind: "project",
+    description:
+      "A full-stack platform with role-based access control, Stripe payments, JWT authentication with JWKS, and server-side search and sorting.",
   },
 ];

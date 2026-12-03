@@ -13,10 +13,12 @@ export interface Project {
   badge: string;
   category: ProjectCategory;
   isShowcase?: boolean;
+  size?: "wide" | "normal";
   description: string;
   problem: string;
   solution?: string;
   features?: string[];
+  labelChips?: string[];
   tags: string[];
   image?: string;
   imageWidth?: number;
@@ -31,9 +33,17 @@ export const projects: Project[] = [
     title: "MentorLagbe",
     badge: "Featured",
     category: "Full-Stack",
+    isShowcase: true,
     description:
       "A full-stack tuition marketplace designed to connect students with tutors through a secure and transparent platform. Features admin-approved tuition listings, student applications, role-based dashboards, bookmarking, and Stripe-powered Pro subscriptions with secure payment verification. Built with persistent UI state, protected APIs, and a scalable client-server architecture.",
     problem: "Connecting students with tutors through a secure, transparent marketplace.",
+    labelChips: ["RBAC", "Stripe", "JWT + JWKS", "Server-side search"],
+    features: [
+      "Role-based access control (RBAC) to restrict what each user role can access",
+      "Stripe payment gateway integration",
+      "JWT authentication with JWKS for token verification",
+      "Server-side search and sorting driven by URLSearchParams, so the view state lives in the URL",
+    ],
     tags: ["Next.js", "TypeScript", "MongoDB", "Express.js", "JWT", "Stripe"],
     image: "/projects/mentorlagbe.png",
     imageWidth: 1741,
@@ -46,7 +56,7 @@ export const projects: Project[] = [
     title: "BookNook",
     badge: "New",
     category: "Full-Stack",
-    isShowcase: true,
+    size: "wide",
     description:
       "A full-stack digital library management application designed to provide readers and administrators with a seamless experience for browsing, borrowing, and managing books. Built with high performance, intuitive UX, and secure access control in mind.",
     problem: "Readers and administrators need one place to browse, borrow and manage books securely.",

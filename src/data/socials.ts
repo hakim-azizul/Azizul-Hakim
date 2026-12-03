@@ -23,8 +23,7 @@ export const socials = {
     href: "https://linkedin.com/in/azizul-hakim-4a2a30240/",
     handle: "linkedin.com/in/azizul-hakim-4a2a30240/",
   } satisfies SocialProfile,
-  // TODO(azizul): replace with the real deployed URL (used for SEO metadata only).
-  siteUrl: "https://PORTFOLIO_URL",
+  siteUrl: "https://azizul-hakim-drab.vercel.app",
   resume: "/Azizul-Hakim-Resume.pdf",
   repositories: "https://github.com/hakim-azizul?tab=repositories",
   contact: {

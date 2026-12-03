@@ -61,7 +61,10 @@ export function ProjectFilters({ projects }: { projects: Project[] }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.35, ease: EASE, delay: index * 0.04 }}
-              className={cn("min-w-0", index === 0 && "sm:col-span-2 lg:col-span-2")}
+              className={cn(
+                "min-w-0",
+                project.size === "wide" && "lg:col-span-2",
+              )}
             >
               <ProjectCard project={project} />
             </motion.div>
