@@ -3,11 +3,28 @@ import { FaGithub } from "react-icons/fa";
 
 const projects = [
   {
+    title: "MentorLagbe",
+    badge: "Featured",
+    description:
+      "A full-stack tuition marketplace designed to connect students with tutors through a secure and transparent platform. Features admin-approved tuition listings, student applications, role-based dashboards, bookmarking, and Stripe-powered Pro subscriptions with secure payment verification. Built with persistent UI state, protected APIs, and a scalable client-server architecture.",
+    tags: ["Next.js", "TypeScript", "MongoDB", "Express.js", "JWT", "Stripe"],
+    liveLink: "https://mentor-lagbe-seven.vercel.app",
+    githubLink: "https://github.com/hakim-azizul/MentorLagbe",
+  },
+
+  {
     title: "BookNook",
     badge: "New",
     description:
       "A full-stack digital library management application designed to provide readers and administrators with a seamless experience for browsing, borrowing, and managing books. Built with high performance, intuitive UX, and secure access control in mind.",
-    tags: ["Next.js", "TypeScript", "MongoDB", "Express.js", "BetterAuth", "JWT"],
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "MongoDB",
+      "Express.js",
+      "BetterAuth",
+      "JWT",
+    ],
     liveLink: "https://book-nook-mocha.vercel.app/",
     githubLink: "https://github.com/hakim-azizul/BookNook",
   },
