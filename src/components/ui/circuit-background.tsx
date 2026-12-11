@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { meshConfig } from "@/data/background";
-import { createMeshEngine } from "@/lib/mesh-engine";
+import { circuitConfig } from "@/data/background";
+import { createCircuitEngine } from "@/lib/circuit-engine";
 
 /** One fixed, full-viewport canvas behind the whole page. */
-export function MeshBackground() {
+export function CircuitBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const engine = createMeshEngine(canvas, meshConfig);
+    const engine = createCircuitEngine(canvas, circuitConfig);
     return () => engine.destroy();
   }, []);
 

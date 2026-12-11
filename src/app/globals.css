@@ -103,8 +103,8 @@
 
   --grid-dot: rgb(9 9 11 / 0.09);
   --spotlight: rgb(4 120 87 / 0.09);
-  --mesh-dot-rgb: 20,83,64;
-  --mesh-acc-rgb: 5,150,105;
+  --fx-dot-rgb: 20,83,64;
+  --fx-acc-rgb: 5,150,105;
 
   --chart-1: #10b981;
   --chart-2: #0ea5e9;
@@ -158,8 +158,8 @@
 
   --grid-dot: rgb(255 255 255 / 0.07);
   --spotlight: rgb(16 185 129 / 0.11);
-  --mesh-dot-rgb: 237,237,237;
-  --mesh-acc-rgb: 52,211,153;
+  --fx-dot-rgb: 237,237,237;
+  --fx-acc-rgb: 52,211,153;
 
   --chart-1: #34d399;
   --chart-2: #38bdf8;

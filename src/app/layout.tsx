@@ -5,7 +5,7 @@ import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
 import SmoothScrollProvider from "@/components/providers/smooth-scroll-provider";
 import { Toaster } from "@/components/ui/toaster";
-import { MeshBackground } from "@/components/ui/mesh-background";
+import { CircuitBackground } from "@/components/ui/circuit-background";
 import Footer from "@/components/page/Footer";
 import Navbar from "@/components/page/Navbar";
 import { hero } from "@/data/hero";
@@ -92,7 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd }}
         />
-        <MeshBackground />
+        <CircuitBackground />
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
           <div className="absolute inset-0 bg-noise opacity-[0.025]" />
         </div>
