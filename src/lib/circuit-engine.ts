@@ -44,7 +44,7 @@ const DIRS: ReadonlyArray<readonly [number, number]> = [
   [0, -1],
 ];
 const INTERACTIVE =
-  'a,button,input,textarea,select,summary,[role="button"],[data-no-mesh]';
+  'a,button,input,textarea,select,summary,[role="button"],[data-no-mesh],[data-no-bg],h1,h2,h3,h4,p,span,li,label,code,pre,blockquote';
 
 function readRgb(variable: string, fallback: string): Rgb {
   const raw = getComputedStyle(document.documentElement)
@@ -114,14 +114,21 @@ export function createCircuitEngine(
   let realPointer = false;
   let frameId = 0;
   let resizeTimer = 0;
+  let watchdogId = 0;
   let running = false;
   let lastTime = 0;
+  let lastFrameTime = performance.now();
+  let frameCount = 0;
 
   const smooth = { x: 0, y: 0, s: 0 };
   const target = { x: 0, y: 0, s: 0 };
 
   function rnd(max: number): number {
-    return Math.floor(Math.random() * max);
+    return finite(max, 1, 1, 1_000_000) | 0;
+  }
+
+  function finite(value: number, fallback: number, min = -Infinity, max = Infinity): number {
+    return Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
   }
 
   function index(gx: number, gy: number): number {
@@ -133,6 +140,7 @@ export function createCircuitEngine(
   }
 
   function markEdge(gx: number, gy: number, direction: number, value = 0.75): void {
+    if (!inBounds(gx, gy)) return;
     if (direction === 0) {
       horizontalEnergy[index(gx, gy)] = value;
     } else if (direction === 2) {
@@ -145,7 +153,8 @@ export function createCircuitEngine(
   }
 
   function zoneOf(gx: number): number {
-    return Math.min(zones - 1, Math.floor((gx * cell * zones) / width));
+    const safeX = finite(gx, 0, 0, width);
+    return Math.max(0, Math.min(zones - 1, Math.floor((safeX * cell * zones) / width)));
   }
 
   function pickZone(now: number): number {
@@ -165,14 +174,34 @@ export function createCircuitEngine(
 
   function newPulse(gx: number, gy: number, direction: number | undefined, amb: boolean): Pulse {
     return {
-      gx,
-      gy,
-      d: direction ?? rnd(4),
+      gx: finite(gx, 0, 0, columns),
+      gy: finite(gy, 0, 0, rows),
+      d: finite(direction ?? rnd(4), 0, 0, 3) | 0,
       k: 0,
       life: 6 + rnd(8),
-      sp: 0.012 + Math.random() * 0.012,
+      sp: finite(0.012 + Math.random() * 0.012, 0.012, 0.001, 0.1),
       amb,
     };
+  }
+
+  function resetTransient(now = performance.now()): void {
+    horizontalEnergy.fill(0);
+    verticalEnergy.fill(0);
+    pulses = [];
+    labels = [];
+    rings = [];
+    smooth.x = finite(smooth.x, width / 2, 0, width);
+    smooth.y = finite(smooth.y, height / 2, 0, height);
+    smooth.s = finite(smooth.s, 0, 0, 1);
+    target.x = finite(target.x, width / 2, 0, width);
+    target.y = finite(target.y, height / 2, 0, height);
+    target.s = finite(target.s, 0, 0, 1);
+    lastGx = -1;
+    lastGy = -1;
+    lastSnapPulse = now;
+    nextAmbient = now + 600;
+    nextAuto = now + 1200;
+    for (const node of nodes) node.c = finite(node.c, 0, 0, 1);
   }
 
   function addLabel(x: number, y: number, now: number): void {
@@ -187,6 +216,7 @@ export function createCircuitEngine(
   }
 
   function chargeAt(gx: number, gy: number, now: number): void {
+    if (!inBounds(gx, gy)) return;
     for (const node of nodes) {
       const charged =
         config.skin === "dev"
@@ -200,11 +230,11 @@ export function createCircuitEngine(
   }
 
   function rebuild(): void {
-    width = window.innerWidth;
-    height = window.innerHeight;
+    width = finite(window.innerWidth, 1280, 1, 100_000);
+    height = finite(window.innerHeight, 720, 1, 100_000);
     mobile = window.matchMedia("(pointer: coarse)").matches || width < 768;
-    cell = config.cell * (mobile ? config.mobileCellScale : 1);
-    activity = config.activity * (mobile ? 0.7 : 1);
+    cell = finite(config.cell, 40, 28, 64) * finite(config.mobileCellScale, 1.3, 1, 3);
+    activity = finite(config.activity, 1, 0.5, 2.5) * (mobile ? 0.7 : 1);
     showLabels = config.showPacketLabels && !mobile;
     zones = Math.max(3, Math.min(8, Math.round(width / 320)));
     columns = Math.ceil(width / cell);
@@ -507,7 +537,11 @@ export function createCircuitEngine(
   function drawRings(now: number): void {
     for (let index = rings.length - 1; index >= 0; index--) {
       const ring = rings[index];
-      const age = now - ring.t;
+      const ringX = finite(ring.x, width / 2, 0, width);
+      const ringY = finite(ring.y, height / 2, 0, height);
+      ring.x = ringX;
+      ring.y = ringY;
+      const age = finite(now - ring.t, 1001, 0, 1001);
       if (age > 1000) {
         rings.splice(index, 1);
         continue;
@@ -519,17 +553,17 @@ export function createCircuitEngine(
         const gy = Math.floor((energyIndex - 1) / columns);
         const horizontalMidX = (gx + 0.5) * cell;
         const horizontalMidY = gy * cell;
-        if (Math.abs(Math.hypot(horizontalMidX - ring.x, horizontalMidY - ring.y) - radius) < 20) {
+        if (Math.abs(Math.hypot(horizontalMidX - ringX, horizontalMidY - ringY) - radius) < 20) {
           horizontalEnergy[energyIndex] = Math.max(horizontalEnergy[energyIndex], strength);
         }
         const verticalMidX = gx * cell;
         const verticalMidY = (gy + 0.5) * cell;
-        if (Math.abs(Math.hypot(verticalMidX - ring.x, verticalMidY - ring.y) - radius) < 20) {
+        if (Math.abs(Math.hypot(verticalMidX - ringX, verticalMidY - ringY) - radius) < 20) {
           verticalEnergy[energyIndex] = Math.max(verticalEnergy[energyIndex], strength);
         }
       }
       ctx.beginPath();
-      ctx.arc(ring.x, ring.y, radius, 0, Math.PI * 2);
+      ctx.arc(ringX, ringY, radius, 0, Math.PI * 2);
       ctx.strokeStyle = rgba(accent, config.intensity * strength * 0.25);
       ctx.lineWidth = 1;
       ctx.stroke();
@@ -537,8 +571,19 @@ export function createCircuitEngine(
   }
 
   function stepPulse(pulse: Pulse, now: number): boolean {
+    if (
+      !Number.isFinite(pulse.gx) ||
+      !Number.isFinite(pulse.gy) ||
+      !Number.isFinite(pulse.k) ||
+      !Number.isFinite(pulse.sp) ||
+      !Number.isFinite(pulse.life) ||
+      pulse.d < 0 ||
+      pulse.d > 3
+    ) {
+      return false;
+    }
     markEdge(pulse.gx, pulse.gy, pulse.d);
-    pulse.k += pulse.sp;
+    pulse.k = finite(pulse.k + pulse.sp, 0, 0, 2);
     if (pulse.k < 1) return true;
 
     const offset = DIRS[pulse.d];
@@ -594,19 +639,20 @@ export function createCircuitEngine(
     ctx.fillRect(smooth.x - 110, smooth.y - 110, 220, 220);
   }
 
-  function tick(now: number): void {
-    if (!running) return;
-    const delta = Math.min(4, (now - lastTime) / 16.7 || 1);
-    lastTime = now;
+  function runFrame(now: number): void {
+    const safeNow = finite(now, performance.now(), 0, Number.MAX_SAFE_INTEGER);
+    const delta = finite((safeNow - lastTime) / 16.7, 1, 0.001, 4);
+    lastTime = safeNow;
+    const rate = Math.max(0.2, activity);
 
     if (!realPointer) {
-      target.x = width / 2 + Math.sin(now * 0.0003) * width * 0.45;
-      target.y = height / 2 + Math.sin(now * 0.0007 + 1) * height * 0.3;
+      target.x = width / 2 + Math.sin(safeNow * 0.0003) * width * 0.45;
+      target.y = height / 2 + Math.sin(safeNow * 0.0007 + 1) * height * 0.3;
       target.s = 0.55;
     }
-    smooth.x += (target.x - smooth.x) * 0.12;
-    smooth.y += (target.y - smooth.y) * 0.12;
-    smooth.s += (target.s - smooth.s) * 0.08;
+    smooth.x = finite(smooth.x + (target.x - smooth.x) * 0.12, width / 2, 0, width);
+    smooth.y = finite(smooth.y + (target.y - smooth.y) * 0.12, height / 2, 0, height);
+    smooth.s = finite(smooth.s + (target.s - smooth.s) * 0.08, 0, 0, 1);
 
     const decay = Math.pow(0.96, delta);
     for (let index = 0; index < horizontalEnergy.length; index++) {
@@ -616,15 +662,15 @@ export function createCircuitEngine(
 
     let ambientCount = 0;
     for (const pulse of pulses) if (pulse.amb) ambientCount++;
-    if (now > nextAmbient && pulses.length < 40 && ambientCount < zones + 1) {
-      nextAmbient = now + (1100 + Math.random() * 1700) * (4 / zones) / activity;
-      const [gx, gy] = randomJunction(pickZone(now));
+    if (safeNow > nextAmbient && pulses.length < 40 && ambientCount < zones + 1) {
+      nextAmbient = safeNow + (1100 + Math.random() * 1700) * (4 / zones) / rate;
+      const [gx, gy] = randomJunction(pickZone(safeNow));
       pulses.push(newPulse(gx, gy, undefined, true));
     }
 
-    if (now > nextAuto && nodes.length > 0) {
-      nextAuto = now + (1400 + Math.random() * 2400) * (4 / zones) / activity;
-      const zone = pickZone(now);
+    if (safeNow > nextAuto && nodes.length > 0) {
+      nextAuto = safeNow + (1400 + Math.random() * 2400) * (4 / zones) / rate;
+      const zone = pickZone(safeNow);
       let chosen: CircuitNode | null = null;
       for (const node of nodes) {
         if (zoneOf(node.gx) === zone) {
@@ -633,34 +679,63 @@ export function createCircuitEngine(
         }
       }
       if (!chosen) chosen = nodes[rnd(nodes.length)];
+      if (!chosen) return;
       chosen.c = 1;
-      if (config.skin === "dev") addLabel(chosen.gx * cell, chosen.gy * cell, now);
+      if (config.skin === "dev") addLabel(chosen.gx * cell, chosen.gy * cell, safeNow);
       pulses.push(newPulse(chosen.gx, chosen.gy, undefined, true));
     }
 
     for (let index = pulses.length - 1; index >= 0; index--) {
-      if (!stepPulse(pulses[index], now)) pulses.splice(index, 1);
+      if (!stepPulse(pulses[index], safeNow)) pulses.splice(index, 1);
     }
 
     const chargeDecay = Math.pow(0.988, delta);
     for (const node of nodes) {
-      node.c *= chargeDecay;
-      if (smooth.s > 0.3 && Math.hypot(node.gx * cell - smooth.x, node.gy * cell - smooth.y) < 110) {
+      node.c = finite(node.c * chargeDecay, 0, 0, 1);
+      if (
+        smooth.s > 0.3 &&
+        Math.hypot(node.gx * cell - smooth.x, node.gy * cell - smooth.y) < 110
+      ) {
         node.c = Math.min(1, node.c + 0.05 * delta);
       }
     }
 
     ctx.clearRect(0, 0, width, height);
-    drawRings(now);
+    drawRings(safeNow);
     drawGrid();
     drawEnergy();
     drawPulses();
     for (const node of nodes) drawNode(node, node.c);
-    drawLabels(now);
+    drawLabels(safeNow);
     drawProbe();
     drawGlow();
+  }
 
+  function tick(now: number): void {
+    if (!running) return;
     frameId = requestAnimationFrame(tick);
+    frameCount++;
+    lastFrameTime = performance.now();
+    if (frameCount % 60 === 0) canvas.dataset.frames = String(frameCount);
+    try {
+      runFrame(now);
+    } catch {
+      resetTransient();
+    }
+  }
+
+  function watchdog(): void {
+    try {
+      if (reduced || document.hidden || !running) return;
+      if (performance.now() - lastFrameTime <= 1500) return;
+      if (frameId) cancelAnimationFrame(frameId);
+      frameId = 0;
+      running = false;
+      resetTransient();
+      start();
+    } catch {
+      // The loop is still scheduled before this runs; never log or propagate.
+    }
   }
 
   function start(): void {
@@ -686,70 +761,99 @@ export function createCircuitEngine(
   }
 
   function onPointerMove(event: PointerEvent): void {
-    if (event.pointerType === "touch") return;
-    realPointer = true;
-    target.x = event.clientX;
-    target.y = event.clientY;
-    target.s = 1;
+    try {
+      if (event.pointerType === "touch") return;
+      const x = finite(event.clientX, width / 2, 0, width);
+      const y = finite(event.clientY, height / 2, 0, height);
+      realPointer = true;
+      target.x = x;
+      target.y = y;
+      target.s = 1;
 
-    const gx = Math.round(event.clientX / cell);
-    const gy = Math.round(event.clientY / cell);
-    if (!inBounds(gx, gy)) return;
-    zoneTimes[zoneOf(gx)] = performance.now();
-    if (gx !== lastGx || gy !== lastGy) {
-      for (let direction = 0; direction < 4; direction++) markEdge(gx, gy, direction, 0.5);
-      lastGx = gx;
-      lastGy = gy;
-      const now = performance.now();
-      if (now - lastSnapPulse > 700 && pulses.length < 40) {
-        lastSnapPulse = now;
-        pulses.push(newPulse(gx, gy, undefined, false));
+      const gx = Math.round(x / cell);
+      const gy = Math.round(y / cell);
+      if (!inBounds(gx, gy)) return;
+      zoneTimes[zoneOf(gx)] = performance.now();
+      if (gx !== lastGx || gy !== lastGy) {
+        for (let direction = 0; direction < 4; direction++) markEdge(gx, gy, direction, 0.5);
+        lastGx = gx;
+        lastGy = gy;
+        const now = performance.now();
+        if (now - lastSnapPulse > 700 && pulses.length < 40) {
+          lastSnapPulse = now;
+          pulses.push(newPulse(gx, gy, undefined, false));
+        }
       }
+    } catch {
+      resetTransient();
     }
   }
 
   function onPointerDown(event: PointerEvent): void {
-    const element = event.target as Element | null;
-    if (element?.closest?.(INTERACTIVE)) return;
-    if (event.pointerType !== "touch") {
-      realPointer = true;
-      target.x = event.clientX;
-      target.y = event.clientY;
-      target.s = 1;
-    }
-    const gx = Math.round(event.clientX / cell);
-    const gy = Math.round(event.clientY / cell);
-    if (!inBounds(gx, gy)) return;
-    if (rings.length >= 3) rings.shift();
-    rings.push({ x: event.clientX, y: event.clientY, t: performance.now() });
-    for (let direction = 0; direction < 4; direction++) {
-      if (pulses.length >= 40) break;
-      pulses.push(newPulse(gx, gy, direction, false));
+    try {
+      if (event.button !== 0) return;
+      const element = event.target;
+      if (!(element instanceof Element) || element.closest(INTERACTIVE)) return;
+      const x = finite(event.clientX, width / 2, 0, width);
+      const y = finite(event.clientY, height / 2, 0, height);
+      if (event.pointerType !== "touch") {
+        realPointer = true;
+        target.x = x;
+        target.y = y;
+        target.s = 1;
+      }
+      const gx = Math.round(x / cell);
+      const gy = Math.round(y / cell);
+      if (!inBounds(gx, gy)) return;
+      if (rings.length >= 3) rings.shift();
+      rings.push({ x, y, t: performance.now() });
+      for (let direction = 0; direction < 4; direction++) {
+        if (pulses.length >= 40) break;
+        pulses.push(newPulse(gx, gy, direction, false));
+      }
+    } catch {
+      resetTransient();
     }
   }
 
   function onDeactivate(): void {
-    realPointer = false;
-    target.s = 0;
+    try {
+      realPointer = false;
+      target.s = 0;
+    } catch {
+      // Idle state is already safe; never throw from an input handler.
+    }
   }
 
   function onResize(): void {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(rebuild, 150);
+    try {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(rebuild, 150);
+    } catch {
+      // Ignore; the watchdog and next resize can still recover.
+    }
   }
 
   function onVisibility(): void {
-    if (document.hidden) stop();
-    else start();
+    try {
+      if (document.hidden) stop();
+      else start();
+    } catch {
+      // The watchdog will restart a dead loop.
+    }
   }
 
   function onReducedChange(): void {
-    reduced = reducedQuery.matches;
-    if (reduced) {
-      stop();
-      drawStatic();
-    } else {
-      start();
+    try {
+      reduced = reducedQuery.matches;
+      if (reduced) {
+        stop();
+        drawStatic();
+      } else {
+        start();
+      }
+    } catch {
+      // The watchdog will restart a dead loop.
     }
   }
 
@@ -761,12 +865,15 @@ export function createCircuitEngine(
 
   window.addEventListener("pointermove", onPointerMove, { passive: true });
   window.addEventListener("pointerdown", onPointerDown, { passive: true });
+  window.addEventListener("pointercancel", onDeactivate, { passive: true });
+  window.addEventListener("dragstart", onDeactivate, { passive: true });
   window.addEventListener("resize", onResize, { passive: true });
   window.addEventListener("blur", onDeactivate);
   document.addEventListener("mouseleave", onDeactivate);
   document.addEventListener("visibilitychange", onVisibility);
   reducedQuery.addEventListener("change", onReducedChange);
 
+  watchdogId = window.setInterval(watchdog, 1000);
   rebuild();
   start();
 
@@ -774,8 +881,11 @@ export function createCircuitEngine(
     destroy() {
       stop();
       window.clearTimeout(resizeTimer);
+      window.clearInterval(watchdogId);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointercancel", onDeactivate);
+      window.removeEventListener("dragstart", onDeactivate);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("blur", onDeactivate);
       document.removeEventListener("mouseleave", onDeactivate);
