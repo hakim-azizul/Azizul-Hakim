@@ -4,20 +4,29 @@ export const about = {
   image: "/about_profile.png",
   imageAlt: "Portrait of Azizul Hakim",
   paragraphs: [
-    "I'm a Full-Stack Web Developer with a strong interest in building practical and meaningful web applications. My journey started with HTML, CSS and JavaScript, and now I'm working with React, Next.js, TypeScript, and MongoDB to grow into a well-rounded developer.",
-    "Through personal projects and course assignments, I've been developing my problem-solving skills and gaining hands-on experience with modern web technologies. I'm eager to contribute to real-world projects, collaborate with other developers, and continue learning and growing in the field of web development.",
+    "I'm a full-stack web developer who builds complete products, from the first screen to the deployed API. I work with Next.js, TypeScript, Express.js and MongoDB.",
+    "My latest project, Bechedaw, is a second-hand marketplace with Stripe checkout, dashboards for three roles and an AI assistant that answers with real listings. I also built MentorLagbe, a tuition marketplace with paid Pro subscriptions. Studying law alongside code has taught me to read requirements closely and look for edge cases.",
   ],
+  /** Project titles in the paragraphs that link to the project's live demo (from projects data). */
+  linkedProjects: ["Bechedaw", "MentorLagbe"],
   education: {
     university: "Al-Azhar University, Egypt",
     faculty: "Faculty of Sharia and Law",
-    detail: "Currently pursuing undergraduate studies in the Arabic section.",
+    detail: "Undergraduate studies, taught in Arabic.",
     badge: "Undergraduate",
   },
   focus: [
-    "Building full-stack web apps with React, Next.js, TypeScript and MongoDB.",
-    "Learning Node.js and Express.js to grow on the backend.",
-    "Open to back-end opportunities.",
+    "Full-stack apps with Next.js, Express.js, TypeScript and MongoDB",
+    "Secure logins, payments and role-based dashboards",
+    "AI features that work from real data",
   ],
+  openToWork: {
+    status: "Open to work",
+    heading: "Let's build something useful",
+    text: "I'm looking for a full-stack or back-end role where I can ship real features and learn from a strong team. Based in Egypt, open to remote work.",
+    contactLabel: "Get in touch",
+    resumeLabel: "View résumé",
+  },
   languages: ["Arabic", "English", "Bangla", "Urdu", "Hindi"],
-  note: "Better Code Bigger Dreams",
+  note: "Better Code, Bigger Dreams",
 } as const;

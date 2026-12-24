@@ -1,10 +1,13 @@
 import Image from "next/image";
-import { GraduationCap, Quote, Sparkles } from "lucide-react";
+import { ArrowRight, FileText, GraduationCap, Sparkles, University } from "lucide-react";
+import type { ReactNode } from "react";
 import { JourneyCards } from "@/components/page/journey-cards";
 import { JourneyTimeline } from "@/components/page/journey-timeline";
+import { MagneticButton } from "@/components/page/magnetic-button";
 import { Reveal } from "@/components/ui/reveal";
 import { TechBadge } from "@/components/ui/tech-badge";
 import { about } from "@/data/about";
+import { projects } from "@/data/projects";
 import { socials } from "@/data/socials";
 import { timeline } from "@/data/timeline";
 import { cn } from "@/lib/utils";
@@ -14,9 +17,35 @@ const useTimeline = timeline.length >= 3;
 const cardClass =
   "spotlight-card rounded-3xl border border-border bg-surface p-6 md:p-8";
 
-const noteBreak = about.note.indexOf("Bigger");
-const noteStart = about.note.slice(0, noteBreak);
-const noteAccent = about.note.slice(noteBreak);
+/** Live-demo URLs for the project names that the bio links, taken from the projects data. */
+const linkedTitles = new Set<string>(about.linkedProjects);
+const liveLinks = new Map(
+  projects
+    .filter((project) => linkedTitles.has(project.title))
+    .map((project) => [project.title, project.liveLink] as const),
+);
+const linkPattern = liveLinks.size
+  ? new RegExp(`(${[...liveLinks.keys()].join("|")})`)
+  : null;
+
+function withProjectLinks(text: string): ReactNode {
+  if (!linkPattern) return text;
+  return text.split(linkPattern).map((part, index) => {
+    const href = liveLinks.get(part);
+    if (!href) return part;
+    return (
+      <a
+        key={index}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="focus-ring rounded-sm font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors duration-fast hover:decoration-accent"
+      >
+        {part}
+      </a>
+    );
+  });
+}
 
 const AboutEducation = () => {
   return (
@@ -61,10 +90,10 @@ const AboutEducation = () => {
 
         {/* BIO */}
         <Reveal delay={0.08} className="min-w-0 lg:col-span-7">
-          <div className={cardClass}>
+          <div className={cn(cardClass, "h-full")}>
             <p className="text-lg leading-relaxed text-foreground">{about.paragraphs[0]}</p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
-              {about.paragraphs[1]}
+              {withProjectLinks(about.paragraphs[1])}
             </p>
             <div className="mt-6 border-t border-border pt-6">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
@@ -83,7 +112,7 @@ const AboutEducation = () => {
 
         {/* FOCUS */}
         <Reveal delay={0.16} className="min-w-0 lg:col-span-7">
-          <div className={cardClass}>
+          <div className={cn(cardClass, "h-full")}>
             <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
               <Sparkles className="size-4 text-accent" aria-hidden="true" />
               What I&apos;m focused on
@@ -108,7 +137,7 @@ const AboutEducation = () => {
 
         {/* EDUCATION */}
         <Reveal delay={0.24} className="min-w-0 lg:col-span-5">
-          <div className={cn(cardClass, "h-full")}>
+          <div className={cn(cardClass, "flex h-full flex-col")}>
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
                 <GraduationCap className="size-5" aria-hidden="true" />
@@ -118,20 +147,7 @@ const AboutEducation = () => {
 
             <div className="mt-6 flex min-w-0 items-start gap-4">
               <div className="flex size-16 shrink-0 items-center justify-center rounded-xl border border-border bg-elevated p-2">
-                <svg
-                  className="size-10 text-accent"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
-                  />
-                </svg>
+                <University className="size-10 text-accent" strokeWidth={1.2} aria-hidden="true" />
               </div>
               <div className="min-w-0">
                 <h4 className="text-base font-semibold text-foreground">
@@ -146,25 +162,55 @@ const AboutEducation = () => {
               </div>
             </div>
 
-            <span className="mt-6 inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent">
-              {about.education.badge}
-            </span>
+            <div className="mt-auto pt-6">
+              <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent">
+                {about.education.badge}
+              </span>
+            </div>
           </div>
         </Reveal>
 
-        {/* QUOTE */}
+        {/* OPEN TO WORK */}
         <Reveal delay={0.32} className="min-w-0 lg:col-span-7">
           <div
             className={cn(cardClass, "relative h-full overflow-hidden border-l-2 border-l-accent")}
           >
             <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" aria-hidden="true" />
-            <Quote
-              className="pointer-events-none absolute right-6 top-6 size-16 text-accent opacity-10"
-              aria-hidden="true"
-            />
-            <blockquote className="relative z-10 text-2xl font-bold leading-tight tracking-tight md:text-3xl">
-              {noteStart} <span className="text-accent">{noteAccent}</span>
-            </blockquote>
+            <div className="relative z-10 flex h-full min-w-0 flex-col">
+              <p className="inline-flex items-center gap-2 font-mono text-xs text-accent">
+                <span className="size-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
+                {about.openToWork.status}
+              </p>
+              <h3 className="mt-4 text-xl font-semibold tracking-tight md:text-2xl">
+                {about.openToWork.heading}
+              </h3>
+              <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted-foreground md:text-base">
+                {about.openToWork.text}
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <MagneticButton
+                  href="#contact"
+                  className="focus-ring inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-colors duration-fast hover:bg-accent/85"
+                >
+                  {about.openToWork.contactLabel}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </MagneticButton>
+                {socials.resume ? (
+                  <a
+                    href={socials.resume}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold text-foreground transition-colors duration-fast hover:bg-muted"
+                  >
+                    {about.openToWork.resumeLabel}
+                    <FileText className="size-4 text-accent" aria-hidden="true" />
+                  </a>
+                ) : null}
+              </div>
+
+              <p className="mt-auto pt-6 font-mono text-xs text-muted-foreground">{about.note}</p>
+            </div>
           </div>
         </Reveal>
       </div>
