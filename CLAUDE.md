@@ -14,7 +14,7 @@ Next.js 16 differs from older versions: check `node_modules/next/dist/docs/` bef
 - `src/components/page/` section components and their client pieces (kebab-case files)
 - `src/components/ui/` shared primitives: Button, Badge, Card, Section, Reveal, SpotlightCard,
   TechBadge, BrandIcon, social icons, Toaster, CircuitBackground
-- `src/data/` all content: projects, skills, hero, about, nav, socials, timeline, background
+- `src/data/` all content: projects, skills, hero, about, nav, socials, background
 - `src/lib/` `circuit-engine.ts`, `utils.ts` (`cn`), hooks `use-reduced-motion`, `use-tilt`
 - `public/` resume PDF, profile images, `projects/*.png` screenshots
 

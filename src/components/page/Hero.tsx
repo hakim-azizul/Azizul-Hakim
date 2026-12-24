@@ -65,7 +65,7 @@ const Hero = () => {
               href={socials.resume}
               target="_blank"
               rel="noopener noreferrer"
-              download="public/Resume Of Azizul Hakim_Full-Stack Developer.pdf"
+              download={socials.cvFileName}
               className="focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold text-foreground transition-colors duration-fast hover:bg-muted"
             >
               Download CV

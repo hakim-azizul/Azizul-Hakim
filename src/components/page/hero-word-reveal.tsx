@@ -16,7 +16,7 @@ export function HeroWordReveal({
   const reduced = useReducedMotion();
 
   return (
-    <h1 className="text-[clamp(3rem,8vw,6rem)] font-bold leading-[0.95] tracking-[-0.05em]">
+    <h1 className="text-[clamp(3rem,8vw,6rem)] font-bold leading-[0.95] tracking-tighter">
       <span className="inline-block overflow-hidden align-bottom">
         <motion.span
           className="inline-block text-foreground"

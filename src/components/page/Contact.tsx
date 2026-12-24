@@ -21,7 +21,7 @@ const Contact = () => {
             aria-hidden="true"
           />
 
-          <div className="relative z-10 grid grid-cols-1 gap-10 p-6 md:p-10 lg:grid-cols-12 lg:gap-12">
+          <div className="relative z-10 grid grid-cols-1 gap-10 p-6 md:p-8 lg:grid-cols-12 lg:gap-12">
             <div className="min-w-0 lg:col-span-7">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
                 {socials.contact.eyebrow}
@@ -46,7 +46,7 @@ const Contact = () => {
                   href={socials.resume}
                   target="_blank"
                   rel="noopener noreferrer"
-                  download="Azizul-Hakim-Resume.pdf"
+                  download={socials.cvFileName}
                   className="focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-border bg-elevated px-5 py-3 text-sm font-semibold text-foreground transition-colors duration-fast hover:bg-muted"
                 >
                   Download CV
@@ -59,7 +59,7 @@ const Contact = () => {
               </div>
             </div>
 
-            <Reveal delay={0.08} className="min-w-0 lg:col-span-5">
+            <Reveal delay={0.08} className="min-w-0 lg:col-span-5 lg:self-center">
               <ContactRows />
             </Reveal>
           </div>

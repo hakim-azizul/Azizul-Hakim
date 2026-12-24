@@ -1,21 +1,20 @@
 import Image from "next/image";
-import { ArrowRight, FileText, GraduationCap, Sparkles, University } from "lucide-react";
+import { GraduationCap, Laptop, Sparkles, University } from "lucide-react";
 import type { ReactNode } from "react";
-import { JourneyCards } from "@/components/page/journey-cards";
-import { JourneyTimeline } from "@/components/page/journey-timeline";
-import { MagneticButton } from "@/components/page/magnetic-button";
 import { Reveal } from "@/components/ui/reveal";
 import { TechBadge } from "@/components/ui/tech-badge";
-import { about } from "@/data/about";
+import { about, type EducationEntry } from "@/data/about";
 import { projects } from "@/data/projects";
 import { socials } from "@/data/socials";
-import { timeline } from "@/data/timeline";
 import { cn } from "@/lib/utils";
-
-const useTimeline = timeline.length >= 3;
 
 const cardClass =
   "spotlight-card rounded-3xl border border-border bg-surface p-6 md:p-8";
+
+const entryIcons = {
+  university: University,
+  bootcamp: Laptop,
+} as const satisfies Record<EducationEntry["icon"], unknown>;
 
 /** Live-demo URLs for the project names that the bio links, taken from the projects data. */
 const linkedTitles = new Set<string>(about.linkedProjects);
@@ -45,6 +44,26 @@ function withProjectLinks(text: string): ReactNode {
       </a>
     );
   });
+}
+
+/** One education/training entry: icon, title, green subtitle, one line, pill. */
+function EducationItem({ entry }: { entry: EducationEntry }) {
+  const Icon = entryIcons[entry.icon];
+  return (
+    <div className="flex min-w-0 items-start gap-4">
+      <div className="flex size-16 shrink-0 items-center justify-center rounded-xl border border-border bg-elevated p-2">
+        <Icon className="size-10 text-accent" strokeWidth={1.2} aria-hidden="true" />
+      </div>
+      <div className="min-w-0">
+        <h4 className="text-base font-semibold text-foreground">{entry.title}</h4>
+        <p className="mt-1 text-sm font-medium text-accent">{entry.subtitle}</p>
+        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{entry.text}</p>
+        <span className="mt-3 inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs font-semibold text-accent">
+          {entry.pill}
+        </span>
+      </div>
+    </div>
+  );
 }
 
 const AboutEducation = () => {
@@ -135,95 +154,28 @@ const AboutEducation = () => {
           </div>
         </Reveal>
 
-        {/* EDUCATION */}
-        <Reveal delay={0.24} className="min-w-0 lg:col-span-5">
-          <div className={cn(cardClass, "flex h-full flex-col")}>
+        {/* EDUCATION & TRAINING */}
+        <Reveal delay={0.24} className="min-w-0 lg:col-span-12">
+          <div className={cardClass}>
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
                 <GraduationCap className="size-5" aria-hidden="true" />
               </div>
-              <h3 className="text-lg font-semibold tracking-tight">Education</h3>
+              <h3 className="text-lg font-semibold tracking-tight">Education &amp; Training</h3>
             </div>
 
-            <div className="mt-6 flex min-w-0 items-start gap-4">
-              <div className="flex size-16 shrink-0 items-center justify-center rounded-xl border border-border bg-elevated p-2">
-                <University className="size-10 text-accent" strokeWidth={1.2} aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <h4 className="text-base font-semibold text-foreground">
-                  {about.education.university}
-                </h4>
-                <p className="mt-1 text-sm font-medium text-accent">
-                  {about.education.faculty}
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {about.education.detail}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-auto pt-6">
-              <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent">
-                {about.education.badge}
-              </span>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* OPEN TO WORK */}
-        <Reveal delay={0.32} className="min-w-0 lg:col-span-7">
-          <div
-            className={cn(cardClass, "relative h-full overflow-hidden border-l-2 border-l-accent")}
-          >
-            <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" aria-hidden="true" />
-            <div className="relative z-10 flex h-full min-w-0 flex-col">
-              <p className="inline-flex items-center gap-2 font-mono text-xs text-accent">
-                <span className="size-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-                {about.openToWork.status}
-              </p>
-              <h3 className="mt-4 text-xl font-semibold tracking-tight md:text-2xl">
-                {about.openToWork.heading}
-              </h3>
-              <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted-foreground md:text-base">
-                {about.openToWork.text}
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <MagneticButton
-                  href="#contact"
-                  className="focus-ring inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-colors duration-fast hover:bg-accent/85"
+            <ul className="mt-6 grid grid-cols-1 divide-y divide-border md:grid-cols-2 md:divide-x md:divide-y-0">
+              {about.educationAndTraining.map((entry) => (
+                <li
+                  key={entry.title}
+                  className="min-w-0 py-6 first:pt-0 last:pb-0 md:py-0 md:first:pr-8 md:last:pl-8"
                 >
-                  {about.openToWork.contactLabel}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </MagneticButton>
-                {socials.resume ? (
-                  <a
-                    href={socials.resume}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold text-foreground transition-colors duration-fast hover:bg-muted"
-                  >
-                    {about.openToWork.resumeLabel}
-                    <FileText className="size-4 text-accent" aria-hidden="true" />
-                  </a>
-                ) : null}
-              </div>
-
-              <p className="mt-auto pt-6 font-mono text-xs text-muted-foreground">{about.note}</p>
-            </div>
+                  <EducationItem entry={entry} />
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
-      </div>
-
-      <div className="mt-20">
-        <h3 className="mb-8 text-xl font-semibold tracking-tight md:text-2xl">
-          Journey
-        </h3>
-        {useTimeline ? (
-          <JourneyTimeline entries={timeline} />
-        ) : (
-          <JourneyCards entries={timeline} />
-        )}
       </div>
     </section>
   );

@@ -180,7 +180,7 @@ export default function Navbar() {
           aria-label="Primary"
           animate={{ scale: scrolled ? 0.96 : 1, opacity: scrolled ? 0.96 : 1 }}
           transition={{ duration: 0.3, ease: EASE }}
-          className="pointer-events-auto relative w-full max-w-[860px]"
+          className="pointer-events-auto relative w-full max-w-215"
         >
           <div
             className={cn(
@@ -212,11 +212,11 @@ export default function Navbar() {
                 href={socials.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                download="Azizul-Hakim-Resume.pdf"
+                download={socials.cvFileName}
                 className="focus-ring hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors duration-fast hover:bg-accent/85 sm:inline-flex"
               >
                 <Download className="size-4" />
-                Resume
+                CV
               </a>
               <button
                 ref={triggerRef}
@@ -258,12 +258,12 @@ export default function Navbar() {
                   href={socials.resume}
                   target="_blank"
                   rel="noopener noreferrer"
-                  download="Azizul-Hakim-Resume.pdf"
+                  download={socials.cvFileName}
                   onClick={() => setMobileOpen(false)}
                   className="focus-ring mt-1 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground"
                 >
                   <Download className="size-4" />
-                  Resume
+                  CV
                 </a>
               </motion.div>
             ) : null}

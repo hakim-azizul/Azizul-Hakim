@@ -21,16 +21,18 @@ export const socials = {
   linkedin: {
     label: "LinkedIn",
     href: "https://linkedin.com/in/azizul-hakim-4a2a30240/",
-    handle: "linkedin.com/in/azizul-hakim-4a2a30240/",
+    handle: "Azizul Hakim",
   } satisfies SocialProfile,
   siteUrl: "https://azizul-hakim-drab.vercel.app",
   resume: "/Resume Of Azizul Hakim_Full-Stack Developer.pdf",
+  /** File name every CV download link saves as. */
+  cvFileName: "Azizul-Hakim-CV.pdf",
   repositories: "https://github.com/hakim-azizul?tab=repositories",
   contact: {
     eyebrow: "Keep In Touch",
     headline: "Let's build something great together",
     message:
-      "I'm currently open to new opportunities in back-end development. Feel free to reach out if you'd like to collaborate or just say hello!",
+      "I'm open to full-stack and back-end roles, remote or in Egypt. If you have a project or a position in mind, send me a message.",
     subject: "Hello Azizul",
   },
 } as const;
