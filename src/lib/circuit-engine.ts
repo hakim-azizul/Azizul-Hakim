@@ -70,6 +70,17 @@ function mix(a: Rgb, b: Rgb, amount: number): Rgb {
   ];
 }
 
+/** Clamps to 0..1. Event stamps (performance.now) can be later than the rAF frame time. */
+function progressOf(age: number, duration: number): number {
+  const value = age / duration;
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(1, Math.max(0, value));
+}
+
+function isPositiveFinite(value: number): boolean {
+  return Number.isFinite(value) && value > 0;
+}
+
 /** Framework-free canvas engine. Every mutable value stays in this closure. */
 export function createCircuitEngine(
   canvas: HTMLCanvasElement,
@@ -291,6 +302,8 @@ export function createCircuitEngine(
   }
 
   function drawGrid(): void {
+    if (!Number.isFinite(smooth.x) || !Number.isFinite(smooth.y)) return;
+    if (!isPositiveFinite(config.reach)) return;
     const reveal = ctx.createRadialGradient(smooth.x, smooth.y, 0, smooth.x, smooth.y, config.reach);
     reveal.addColorStop(0, rgba(accent, config.intensity * 0.26 * smooth.s));
     reveal.addColorStop(1, rgba(accent, 0));
@@ -465,11 +478,11 @@ export function createCircuitEngine(
     for (let index = labels.length - 1; index >= 0; index--) {
       const label = labels[index];
       const age = now - label.t;
-      if (age > 1200) {
+      if (!Number.isFinite(age) || age > 1200) {
         labels.splice(index, 1);
         continue;
       }
-      const progress = age / 1200;
+      const progress = progressOf(age, 1200);
       ctx.fillStyle = rgba(accent, config.intensity * 0.55 * (1 - progress));
       ctx.fillText(label.text, label.x, label.y - 8 * progress);
     }
@@ -508,12 +521,14 @@ export function createCircuitEngine(
     for (let index = rings.length - 1; index >= 0; index--) {
       const ring = rings[index];
       const age = now - ring.t;
-      if (age > 1000) {
+      if (!Number.isFinite(age) || age > 1000) {
         rings.splice(index, 1);
         continue;
       }
-      const radius = age * 0.3;
-      const strength = 0.5 * (1 - age / 1000);
+      const progress = progressOf(age, 1000);
+      const radius = progress * 300;
+      if (!isPositiveFinite(radius)) continue;
+      const strength = 0.5 * (1 - progress);
       for (let energyIndex = 0; energyIndex < horizontalEnergy.length; energyIndex++) {
         const gx = (energyIndex - 1) % columns;
         const gy = Math.floor((energyIndex - 1) / columns);
@@ -587,6 +602,7 @@ export function createCircuitEngine(
   }
 
   function drawGlow(): void {
+    if (!Number.isFinite(smooth.x) || !Number.isFinite(smooth.y)) return;
     const glow = ctx.createRadialGradient(smooth.x, smooth.y, 0, smooth.x, smooth.y, 110);
     glow.addColorStop(0, rgba(accent, config.intensity * 0.14 * smooth.s));
     glow.addColorStop(1, rgba(accent, 0));
@@ -596,7 +612,8 @@ export function createCircuitEngine(
 
   function tick(now: number): void {
     if (!running) return;
-    const delta = Math.min(4, (now - lastTime) / 16.7 || 1);
+    // rAF time can precede the performance.now() taken in start(); keep delta >= 0.
+    const delta = Math.min(4, Math.max(0, (now - lastTime) / 16.7 || 1));
     lastTime = now;
 
     if (!realPointer) {
