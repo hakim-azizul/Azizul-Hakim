@@ -13,7 +13,6 @@ export interface Project {
   badge: string;
   category: ProjectCategory;
   isShowcase?: boolean;
-  size?: "wide" | "normal";
   description: string;
   problem: string;
   solution?: string;
@@ -25,15 +24,40 @@ export interface Project {
   imageHeight?: number;
   liveLink: string;
   githubLink: string;
+  /** Small muted line shown under the showcase buttons. */
+  note?: string;
 }
 
 export const projects: Project[] = [
+  {
+    slug: "bechedaw",
+    title: "Bechedaw",
+    badge: "Featured",
+    category: "Full-Stack",
+    isShowcase: true,
+    description:
+      'A full-stack marketplace for second-hand goods in Bangladesh. Admins vet every seller, buyers pay through Stripe, and each item can only be sold once. Ask Bechu, the AI assistant, for "a used iPhone under 30,000 BDT in Dhaka" and it answers with real listings.',
+    problem: "A second-hand marketplace for Bangladesh with vetted sellers and Stripe payments.",
+    labelChips: ["AI Assistant", "Stripe Checkout", "3 Role Dashboards", "JWT + JWKS"],
+    features: [
+      "AI backed by real data: Gemini picks the listings, the API reloads price and availability from MongoDB",
+      "No double-selling: items are reserved during checkout and released safely after a cancelled payment",
+      "Buyer, seller and admin dashboards with charts built on MongoDB aggregation pipelines",
+      "One secure login across separately deployed Next.js and Express apps",
+    ],
+    tags: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Stripe", "Gemini API", "Better Auth"],
+    image: "/projects/bechedaw.png",
+    imageWidth: 1741,
+    imageHeight: 877,
+    liveLink: "https://bechedaw-kappa.vercel.app",
+    githubLink: "https://github.com/hakim-azizul/bechedaw",
+    note: "Demo logins and a Stripe test card are in the README.",
+  },
   {
     slug: "mentorlagbe",
     title: "MentorLagbe",
     badge: "Featured",
     category: "Full-Stack",
-    isShowcase: true,
     description:
       "A full-stack tuition marketplace designed to connect students with tutors through a secure and transparent platform. Features admin-approved tuition listings, student applications, role-based dashboards, bookmarking, and Stripe-powered Pro subscriptions with secure payment verification. Built with persistent UI state, protected APIs, and a scalable client-server architecture.",
     problem: "Connecting students with tutors through a secure, transparent marketplace.",
@@ -56,7 +80,6 @@ export const projects: Project[] = [
     title: "BookNook",
     badge: "New",
     category: "Full-Stack",
-    size: "wide",
     description:
       "A full-stack digital library management application designed to provide readers and administrators with a seamless experience for browsing, borrowing, and managing books. Built with high performance, intuitive UX, and secure access control in mind.",
     problem: "Readers and administrators need one place to browse, borrow and manage books securely.",
@@ -104,21 +127,6 @@ export const projects: Project[] = [
     imageHeight: 941,
     liveLink: "https://fit-log-teal-seven.vercel.app/",
     githubLink: "https://github.com/hakim-azizul/Fit-Log",
-  },
-  {
-    slug: "book-vibe",
-    title: "Book-Vibe",
-    badge: "New",
-    category: "Frontend",
-    description:
-      "A book discovery and reading tracker that helps users explore books, manage reading lists and track reading progress.",
-    problem: "Discovering books and tracking reading progress in one place.",
-    tags: ["Next.js", "React", "Tailwind"],
-    image: "/projects/book-vibe.png",
-    imageWidth: 1896,
-    imageHeight: 937,
-    liveLink: "https://book-vibe-five-dusky.vercel.app/",
-    githubLink: "https://github.com/hakim-azizul/Book-Vibe",
   },
   {
     slug: "devstack",

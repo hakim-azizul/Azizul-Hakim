@@ -1,10 +1,11 @@
-import { ArrowUpRight, CreditCard, ExternalLink, KeyRound, Search, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ChartColumn, ExternalLink, KeyRound, PackageCheck, Sparkles } from "lucide-react";
 import { ProjectImage } from "@/components/page/project-image";
 import { GithubIcon } from "@/components/ui/social-icons";
 import { TechBadge } from "@/components/ui/tech-badge";
 import type { Project } from "@/data/projects";
 
-const highlightIcons = [ShieldCheck, CreditCard, KeyRound, Search];
+/** Matched by position to the showcase project's `features` (AI, stock, dashboards, login). */
+const highlightIcons = [Sparkles, PackageCheck, ChartColumn, KeyRound];
 
 /** Flagship feature: browser-frame mockup with facts from the project data. */
 export function ProjectShowcase({ project }: { project: Project }) {
@@ -87,6 +88,10 @@ export function ProjectShowcase({ project }: { project: Project }) {
               <ArrowUpRight className="size-3.5 text-accent" />
             </a>
           </div>
+
+          {project.note ? (
+            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{project.note}</p>
+          ) : null}
         </div>
 
         <div className="min-w-0 p-4 md:p-8">
