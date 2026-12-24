@@ -9,11 +9,11 @@ export const hero = {
   greeting: "</> Hello, I'm",
   firstName: "AZIZUL",
   lastName: "HAKIM",
-  role: "Junior Full-Stack Web Developer",
+  role: "Full-Stack Web Developer",
   rotatingRoles: ["Full-Stack Developer", "React & Next.js", "MongoDB"],
   pitch:
     "I'm a passionate developer focused on building modern, responsive, and user-friendly web applications. I work with React, Next.js, TypeScript and MongoDB to turn ideas into real solutions.",
-  availability: "Available for work",
+  availability: "Open to new opportunities",
   tags: ["Web Development", "Backend Learning"],
   floating: {
     top: ["Turning", "ideas into", "web apps"],
@@ -29,9 +29,9 @@ export const hero = {
   ] satisfies HeroChip[],
   codeCard: {
     variable: "azizul",
-    role: "Junior Full-Stack Web Developer",
-    stack: ["React", "Next.js", "TypeScript", "MongoDB"],
-    learning: ["Node.js", "Express.js"],
+    role: "Full-Stack Web Developer",
+    stack: ["React", "Next.js", "MongoDB", "Node.js"],
+    learning: ["PostgreSQL", "CI/CD", "Python", "FastAPI"],
     openTo: "opportunities",
   },
 } as const;

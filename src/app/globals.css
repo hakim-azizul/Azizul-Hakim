@@ -289,6 +289,70 @@
   }
 }
 
+/* Skills request path: one pulse per trace segment, run in turn while the path is
+   in view. Segments are size containers so the pulse can travel 100cqh / 100cqw. */
+.trace-segment {
+  container-type: size;
+}
+.trace-pulse {
+  position: absolute;
+  top: 0;
+  left: 0.5px;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0 0 -0.25rem;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px 1px var(--color-accent-glow);
+  opacity: 0;
+}
+.skill-path[data-active="true"] .trace-pulse {
+  animation: trace-pulse-y 0.8s ease-in-out both;
+  animation-delay: calc(var(--step, 0) * 0.8s + 0.3s);
+}
+@media (min-width: 64rem) {
+  .trace-pulse {
+    top: 0.5px;
+    left: 0;
+  }
+  .skill-path[data-active="true"] .trace-pulse {
+    animation-name: trace-pulse-x;
+  }
+}
+@keyframes trace-pulse-y {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100cqh);
+  }
+}
+@keyframes trace-pulse-x {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100cqw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-pulse {
+    display: none;
+  }
+}
+
 /* Pure-CSS infinite marquee; the two halves are identical for a seamless loop. */
 @utility marquee-viewport {
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);

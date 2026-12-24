@@ -36,7 +36,7 @@ const AboutEducation = () => {
           <div
             className={cn(
               cardClass,
-              "group relative h-full min-h-[360px] overflow-hidden aspect-[4/5] lg:aspect-auto lg:min-h-0",
+              "group relative h-full min-h-90 overflow-hidden aspect-4/5 lg:aspect-auto lg:min-h-0",
             )}
           >
             <div

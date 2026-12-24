@@ -11,7 +11,7 @@ export interface SocialProfile {
 
 export const socials = {
   name: "Azizul Hakim",
-  role: "Junior Full-Stack Web Developer",
+  role: "Full-Stack Web Developer",
   email: "hakimsanny898@gmail.com",
   github: {
     label: "GitHub",
@@ -24,7 +24,7 @@ export const socials = {
     handle: "linkedin.com/in/azizul-hakim-4a2a30240/",
   } satisfies SocialProfile,
   siteUrl: "https://azizul-hakim-drab.vercel.app",
-  resume: "/Azizul-Hakim-Resume.pdf",
+  resume: "/Resume Of Azizul Hakim_Full-Stack Developer.pdf",
   repositories: "https://github.com/hakim-azizul?tab=repositories",
   contact: {
     eyebrow: "Keep In Touch",

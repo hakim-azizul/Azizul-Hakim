@@ -1,7 +1,5 @@
 import { BrandIcon } from "@/components/ui/brand-icon";
-import { skillCategories, type Skill } from "@/data/skills";
-
-const items: Skill[] = skillCategories.flatMap((category) => category.skills);
+import { marqueeSkills } from "@/data/skills";
 
 function MarqueeTrack({ duplicate = false }: { duplicate?: boolean }) {
   return (
@@ -9,7 +7,7 @@ function MarqueeTrack({ duplicate = false }: { duplicate?: boolean }) {
       aria-hidden={duplicate || undefined}
       className="flex shrink-0 items-center gap-3 pr-3"
     >
-      {items.map((skill) => (
+      {marqueeSkills.map((skill) => (
         <li
           key={`${skill.name}-${duplicate ? "copy" : "main"}`}
           className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-surface px-3 py-2 font-mono text-xs text-muted-foreground"

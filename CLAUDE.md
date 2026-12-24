@@ -22,15 +22,15 @@ Next.js 16 differs from older versions: check `node_modules/next/dist/docs/` bef
 - Only `src/data/projects.ts`. The one `isShowcase: true` project renders as the Featured card
   (`project-showcase.tsx`); the rest are `gridProjects` in "More projects" (`project-filters.tsx`
   → `project-card.tsx`). Filters are All / Full-Stack / Frontend, from `category`.
-  `size: "wide"` spans 2 columns on lg. Cards show `problem` and the first 4 `tags`.
+  Card widths come from position (`spanClass`), not data. Cards show `problem` and the first 4 `tags`.
 - There is no All Projects page: "View All Projects" links to `socials.repositories` (GitHub).
 - Screenshots: `public/projects/<slug>.png`, PNG, ~1740–1900 × 880–940 (about 2:1). Set
   `imageWidth`/`imageHeight` to the real pixel size; it drives the aspect ratio. No image → initials placeholder.
 - Never invent features, claims or links.
 
 ## Editing skills
-- Only `src/data/skills.ts`: `skillCategories` (Frontend, Backend & Auth, Database & Deployment)
-  and `currentlyLearning`. A new icon needs a `SkillIconKey` plus a mapping in `ui/brand-icon.tsx`.
+- Only `src/data/skills.ts` (`skillStages`, rendered by `skill-path.tsx`). "Used in" comes from
+  project `tags` (`aliases` = other spellings). New icon: `SkillIconKey` + entry in `ui/brand-icon.tsx`.
 
 ## Circuit background
 - `ui/circuit-background.tsx` mounts one fixed canvas in `layout.tsx` and runs

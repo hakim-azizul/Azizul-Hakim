@@ -1,82 +1,31 @@
-import { BookOpen, Database, Monitor, Server } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
-import { SkillTiles } from "@/components/page/skill-tiles";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
-import {
-  currentlyLearning,
-  learningStatus,
-  skillCategories,
-  type Skill,
-  type SkillCategory,
-} from "@/data/skills";
-import { cn } from "@/lib/utils";
+import { SkillPath, type PathStage } from "@/components/page/skill-path";
+import { projects } from "@/data/projects";
+import { skillStages, type Skill } from "@/data/skills";
 
-const categoryIcons = {
-  frontend: Monitor,
-  backend: Server,
-  database: Database,
-  learning: BookOpen,
-} as const;
-
-function SkillCard({
-  category,
-  skills,
-  span,
-  status,
-  index,
-  tileClassName,
-}: {
-  category: SkillCategory;
-  skills: Skill[];
-  span: string;
-  status?: string;
-  index: number;
-  tileClassName?: string;
-}) {
-  const Icon = categoryIcons[category.icon];
-  const headingId = `skills-${category.icon}`;
-
-  return (
-    <Reveal delay={index * 0.08} className={cn("h-full min-w-0", span)}>
-      <SpotlightCard
-        aria-labelledby={headingId}
-        className="flex h-full min-w-0 flex-col p-6 md:p-8"
-      >
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
-            <Icon className="size-5" aria-hidden="true" />
-          </div>
-          <h3 id={headingId} className="min-w-0 flex-1 text-lg font-semibold tracking-tight">
-            {category.title}
-          </h3>
-          <span className="shrink-0 rounded-full border border-border px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-            {skills.length}
-          </span>
-        </div>
-
-        {status ? (
-          <p className="mt-4 inline-flex items-center gap-2 font-mono text-xs text-accent">
-            <span className="size-1.5 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-            {status}
-          </p>
-        ) : null}
-
-        <div className="mt-6 min-w-0">
-          <SkillTiles skills={skills} label={category.title} className={tileClassName} />
-        </div>
-      </SpotlightCard>
-    </Reveal>
-  );
+/** "Better Auth" and "BetterAuth", or "Express.js" and "expressjs", count as the same tag. */
+function normalize(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
-const Skills = () => {
-  const [frontend, backend, database] = skillCategories;
-  const learning: SkillCategory = {
-    title: "Currently Learning",
-    icon: "learning",
-    skills: currentlyLearning,
-  };
+/** Project titles whose tags include this skill, in projects-data order. */
+function projectsUsing(skill: Skill): string[] {
+  const names = new Set([skill.name, ...(skill.aliases ?? [])].map(normalize));
+  return projects
+    .filter((project) => project.tags.some((tag) => names.has(normalize(tag))))
+    .map((project) => project.title);
+}
 
+const stages: PathStage[] = skillStages.map((stage) => ({
+  id: stage.id,
+  title: stage.title,
+  skills: stage.skills.map((skill) => ({
+    name: skill.name,
+    icon: skill.icon,
+    usedIn: projectsUsing(skill),
+  })),
+}));
+
+const Skills = () => {
   return (
     <section id="skills" className="page-container py-16 md:py-24">
       <div className="mb-12 max-w-2xl">
@@ -87,40 +36,11 @@ const Skills = () => {
           Technical Skills
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-          Technologies I work with and am continuously improving.
+          The stack I use to take an app from first screen to live deployment.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
-        <SkillCard
-          category={frontend}
-          skills={frontend.skills}
-          span="md:col-span-2 lg:col-span-4"
-          index={0}
-        />
-        <SkillCard
-          category={learning}
-          skills={currentlyLearning}
-          span="md:col-span-2 lg:col-span-2"
-          status={learningStatus}
-          index={1}
-          tileClassName="sm:grid-cols-2 lg:grid-cols-2"
-        />
-        <SkillCard
-          category={backend}
-          skills={backend.skills}
-          span="lg:col-span-3"
-          index={2}
-          tileClassName="sm:grid-cols-2 lg:grid-cols-2"
-        />
-        <SkillCard
-          category={database}
-          skills={database.skills}
-          span="lg:col-span-3"
-          index={3}
-          tileClassName="sm:grid-cols-2 lg:grid-cols-2"
-        />
-      </div>
+      <SkillPath stages={stages} />
     </section>
   );
 };
